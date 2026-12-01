@@ -143,7 +143,7 @@
     <CustomBuild Include="asmcode.asm">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <FileType>Document</FileType>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files (x86)\SASM\NASM\nasm.exe -f win64 asmcode.asm</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"C:\Program Files (x86)\SASM\NASM\nasm.exe" -f win64 asmcode.asm</Command>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">asmcode.obj</Outputs>
     </CustomBuild>
   </ItemGroup>
