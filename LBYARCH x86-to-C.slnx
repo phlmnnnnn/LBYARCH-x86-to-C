@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="LBYARCH x86-to-C/LBYARCH x86-to-C.vcxproj" />
+  <Project Path="LBYARCH x86-to-C/LBYARCH x86-to-C.vcxproj" Id="94eb3a36-83b8-45c4-b5a3-53351bbf36d5" />
 </Solution>
