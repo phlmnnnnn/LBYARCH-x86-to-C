@@ -1,6 +1,6 @@
-# LBYARCH x86 to C Project (Grayscale Image Conversion: uint8 to double (C + x86-64))
+# LBYARCH x86 to C Project (Grayscale Image Conversion: uint8 to double)
 
-**Group members:** Philomena Punzalan, Andi Woo
+**Group members:** Philomena Marie F. Punzalan, Andie Kirsten Woo
  
 ## Specifications
 - **Function:** `imgCvtGrayIntToDouble(height, width, src, dst)` (x86-64 assembly, NASM)
