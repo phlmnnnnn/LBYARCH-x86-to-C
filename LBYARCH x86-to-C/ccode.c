@@ -4,7 +4,7 @@
 #include<math.h>
 #include<time.h>
 
-extern void imgCvtGrayIntToDouble(); //to edit
+extern void imgCvtGrayIntToDouble(const uint8_t* input, double* output, int height, int width);
 
 int main(void)
 {
@@ -21,18 +21,27 @@ int main(void)
 		return 1;
 	}
 
-	//imgCvtGrayIntToDouble(sample, output, height, width);
+	imgCvtGrayIntToDouble(sample, output, height, width);
 
 	printf("Output:\n");
 	for (int r = 0; r < height; r++) {
 		for (int c = 0; c < width; c++)
 		{
-			printf("%f ", output[r * width + c]); //in so far theres no .asm, %d... sample[]
+			printf("%.2f ", output[r * width + c]); //in so far theres no .asm, %d... sample[]
 		}
 		printf("\n");
 	}
-	printf("\nCorrectness: %s\n", "TBD");
+
+	int correct = 1;
+	for (int i = 0; i < height * width; i++) {
+		if (fabs(output[i] - sample[i] / 255.0) > 1e-12) {
+			correct = 0;
+			break;
+		}
+	}
+	printf("\nCorrectness: %s\n", correct ? "YES" : "NO");
 	free(output);
+
 	return 0;
 }
 
