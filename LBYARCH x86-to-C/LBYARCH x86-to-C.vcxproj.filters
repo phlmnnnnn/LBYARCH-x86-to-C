@@ -18,6 +18,9 @@
     <ClCompile Include="ccode.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="cruns_30.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="asmcode.asm">
