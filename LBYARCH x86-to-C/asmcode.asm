@@ -1,9 +1,10 @@
-default rel
-
 section .data
   var1 dq 255.0
 
 section .text
+bits 64
+default rel
+
 global imgCvtGrayIntToDouble
 
 imgCvtGrayIntToDouble:
