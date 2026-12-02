@@ -17,15 +17,26 @@
 - **C:** collects the input, allocates memory for the images, prints the output, and times the asm call
 
 ## Files
-- `ccode.c`: C driver (input, memory allocation, output, timing, correctness check)
-- `asmcode.asm`: x86-64 assembly implementation
+```
+LBYARCH x86-to-C/
+├── LBYARCH x86-to-C.slnx
+├── LBYARCH x86-to-C/
+│   ├── ccode.c                      # C driver: sample image, correctness check, 30-run timing
+│   ├── asmcode.asm                  # x86-64 assembly: imgCvtGrayIntToDouble()
+│   ├── LBYARCH x86-to-C.vcxproj     
+│   └── LBYARCH x86-to-C.vcxproj.filters
+├── README.md
+├── .gitignore
+└── .gitattributes
+```
 
 ## Performance Analysis
 As stated in the specifications, the assembly function was timed over 30 runs for each image size, using random 8-it pixel values. Only the function call to `imgCvtGrayIntToDouble()` was timed. The average is reported per image size, as presented in the table below. 
 
 _add real values_
+
 | Image size | Pixels | Average time (30 runs) |
-|---|---| |---|
+|---|---|---|
 | 10 x 10 | 100 | ______ |
 | 100 x 100 | 10,000 | ______ |
 | 1000 x 1000 | 1,000,000 | ______ |
