@@ -20,19 +20,25 @@
 - `ccode.c`: C driver (input, memory allocation, output, timing, correctness check)
 - `asmcode.asm`: x86-64 assembly implementation
 
-## Execution time (average of 30 runs)
-| Image size | Average time (ms) |
-|---|---|
-| 10 x 10 | ______ |
-| 100 x 100 | ______ |
-| 1000 x 1000 | ______ |
+## Performance Analysis
+As stated in the specifications, the assembly function was timed over 30 runs for each image size, using random 8-it pixel values. Only the function call to `imgCvtGrayIntToDouble()` was timed. The average is reported per image size, as presented in the table below. 
 
-Machine: ________
+_add real values_
+| Image size | Pixels | Average time (30 runs) |
+|---|---| |---|
+| 10 x 10 | 100 | ______ |
+| 100 x 100 | 10,000 | ______ |
+| 1000 x 1000 | 1,000,000 | ______ |
 
-## Performance analysis
+- **Build:** x64 Debug (through Visual Studio)
+- **Machine:** CPU, RAM, OS
+
+_add analysis_
 
 ## Correctness check
+For every image size, the output of `imgCvtGrayIntToDouble()` is compared against a reference computed in plain C (`input[i] / 255.0`). A pixel is counted as correct if the absolute difference is below `1e-12`, which is well above the rounding error of a `double` for values between 0 and 1 (around `1e-16`). The program prints `Correct: YES` only if every pixel matches.
 
+_add screenshot_
 
 ## Videos
 - C and x86-64 program (source code, compilation, execution): _link_
