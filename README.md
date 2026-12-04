@@ -61,9 +61,9 @@ _add real values_
 
 | Image size | Pixels | Average time (30 runs) |
 |---|---|---|
-| 10 x 10 | 100 | ______ |
-| 100 x 100 | 10,000 | ______ |
-| 1000 x 1000 | 1,000,000 | ______ |
+| 10 x 10 | 100 | 0.000342 ms |
+| 100 x 100 | 10,000 | 0.071484 ms |
+| 1000 x 1000 | 1,000,000 | 7.045337 |
 
 - **Build:** x64 Debug (through Visual Studio)
 - **Machine:** CPU, RAM, OS
