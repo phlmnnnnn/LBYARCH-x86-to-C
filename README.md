@@ -86,5 +86,15 @@ The comparison is done by `checkMatch()`, which goes through every pixel and cou
 <img width="1170" height="1698" alt="image" src="https://github.com/user-attachments/assets/1aaa6652-dbc5-4930-8cc5-47e63f4d525e" />
 
 
-## Videos
+## Video
 - C and x86-64 program (source code, compilation, execution): _[link](https://drive.google.com/file/d/1aBJMiRN-kysXlChveviKPFAUycNX8bk6/view?usp=sharing)_
+
+## How to Build and Run
+**Requirements:** Windows 10/11 x64, Visual Studio with the C/C++ workload, and NASM (the project calls `nasm.exe` with `-f win64`).
+
+1. Clone the repo and open `LBYARCH x86-to-C.slnx` in Visual Studio.
+2. Set the configuration to **Debug** and the platform to **x64**.
+3. Build with **Build > Build Solution**. `asmcode.asm` is assembled by NASM through a custom build step, then linked with `ccode.c`.
+4. Run with **Debug > Start Without Debugging** (Ctrl+F5).
+
+The program prints the 3 x 4 sample output from the ASM and C versions, the correctness result, then the average time over 30 runs for 10 x 10, 100 x 100 and 1000 x 1000 images.
