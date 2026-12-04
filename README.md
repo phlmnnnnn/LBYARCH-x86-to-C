@@ -57,8 +57,6 @@ LBYARCH x86-to-C/
 ## Performance Analysis
 As stated in the specifications, the assembly function was timed over 30 runs for each image size, using random 8-it pixel values. Only the function call to `imgCvtGrayIntToDouble()` was timed. The average is reported per image size, as presented in the table below. 
 
-_add real values_
-
 | Image size | Pixels | Average time (30 runs) |
 |---|---|---|
 | 10 x 10 | 100 | 0.000342 ms |
@@ -66,7 +64,7 @@ _add real values_
 | 1000 x 1000 | 1,000,000 | 7.045337 |
 
 - **Build:** x64 Debug (through Visual Studio)
-- **Machine:** CPU, RAM, OS
+- **Machine:** AMD Ryzen 9 8945HS (4.00 GHz), 32 GB RAM, Windows 11 (64-bit)
 
 The results show that execution time increases as the image size and number of pixels increase. The 10 × 10 image took an average of 0.000342 ms, while the 100 × 100 image took 0.071484 ms. The largest image, 1000 × 1000, took 7.045337 ms.
 
