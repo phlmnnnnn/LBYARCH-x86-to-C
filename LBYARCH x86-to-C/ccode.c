@@ -4,7 +4,7 @@
 #include<math.h>
 #include<time.h>
 
-extern void imgCvtGrayIntToDouble_ASM(const uint8_t* input, double* output, int height, int width);
+extern void imgCvtGrayIntToDouble(const uint8_t* input, double* output, int height, int width);
 
 void imgCvtGrayIntToDouble_C(const uint8_t* input, double* output, int height, int width) {
 	for (int i = 0; i < height * width; i++) {
@@ -35,8 +35,8 @@ int main(void)
 						140, 166, 191, 84,
 						216, 242, 38,  84 };
 
-	double* sample_output_ASM = (double*)malloc(height * width * sizeof(double));
-	double* sample_output_C = (double*)malloc(height * width * sizeof(double));
+	double* sample_output_ASM = (double*)malloc((size_t)height * width * sizeof(double));
+	double* sample_output_C = (double*)malloc((size_t)height * width * sizeof(double));
 	if (sample_output_ASM == NULL || sample_output_C == NULL)
 	{
 		printf("Memory allocation failed\n");
@@ -45,7 +45,7 @@ int main(void)
 		return 1;
 	}
 
-	imgCvtGrayIntToDouble_ASM(sample, sample_output_ASM, height, width);
+	imgCvtGrayIntToDouble(sample, sample_output_ASM, height, width);
 	imgCvtGrayIntToDouble_C(sample, sample_output_C, height, width);
 
 	printf("Output in ASM:\n");
@@ -57,7 +57,7 @@ int main(void)
 		printf("\n");
 	}
 
-	printf("Output in C:\n");
+	printf("\nOutput in C:\n");
 	for (int r = 0; r < height; r++) {
 		for (int c = 0; c < width; c++)
 		{
@@ -74,15 +74,16 @@ int main(void)
 	free(sample_output_C);
 
 	/* ---------- timing, 30 runs per size ---------- */
-	printf("\n\nTiming:\n");
+	printf("\n\nPerformance Analysis:\n");
 	int sizes[] = { 10, 100, 1000 };
 	const int runs = 30;
 	srand(12345);
 
-	for (int s = 0; s < 3; s++) {
+	for (int s = 0; s < 3; s++) 
+	{
 		int n = sizes[s];
 
-		//memory alocation for in and out
+		//memory allocation for in and out
 		uint8_t* input = (uint8_t*)malloc((size_t)n * n * sizeof(uint8_t));
 		double* output_ASM = (double*)malloc((size_t)n * n * sizeof(double));
 		double* ref_output_C = (double*)malloc((size_t)n * n * sizeof(double));
@@ -103,7 +104,7 @@ int main(void)
 		double total_time = 0.0;
 		for (int r = 0; r < runs; r++) {
 			double start_time = convertcurr_ms();
-			imgCvtGrayIntToDouble_ASM(input, output_ASM, n, n);  // only the asm call is timed
+			imgCvtGrayIntToDouble(input, output_ASM, n, n);  // only the asm call is timed
 			double end_time = convertcurr_ms();
 			total_time += (end_time - start_time);
 		}
@@ -112,8 +113,33 @@ int main(void)
 		imgCvtGrayIntToDouble_C(input, ref_output_C, n, n);
 		int size_correct = checkMatch(output_ASM, ref_output_C, n * n);
 
-		printf("Size: %d x %d, Average Time (%d runs): %f ms, Correct: %s\n",
+		printf("Size: %d x %d  | Average Time (%d runs): %f ms | Correct: %s\n",
 			n, n, runs, total_time / runs, size_correct ? "YES" : "NO");
+
+		// 10 x 10 input and both oututs (ASM AND C)
+
+		if (n == 10) {
+			printf("\n\nExample of correctness check:\n");
+			printf("Input (10 x 10):\n");
+			for (int r = 0; r < n; r++) {
+				for (int c = 0; c < n; c++)
+					printf("%3d ", input[r * n + c]);
+				printf("\n");
+			}
+			printf("\nOutput in ASM (10 x 10):\n");
+			for (int r = 0; r < n; r++) {
+				for (int c = 0; c < n; c++)
+					printf("%.2f ", output_ASM[r * n + c]);
+				printf("\n");
+			}
+			printf("\nOutput in C (10 x 10):\n");
+			for (int r = 0; r < n; r++) {
+				for (int c = 0; c < n; c++)
+					printf("%.2f ", ref_output_C[r * n + c]);
+				printf("\n");
+			}
+			printf("\n\n");
+		}
 
 		free(input);
 		free(output_ASM);
