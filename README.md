@@ -89,4 +89,4 @@ The comparison is done by `checkMatch()`, which goes through every pixel and cou
 
 
 ## Videos
-- C and x86-64 program (source code, compilation, execution): _link_
+- C and x86-64 program (source code, compilation, execution): _[link](https://drive.google.com/file/d/1aBJMiRN-kysXlChveviKPFAUycNX8bk6/view?usp=sharing)_
