@@ -73,7 +73,8 @@ _add analysis_
 ## Correctness check
 For every image size, the output of `imgCvtGrayIntToDouble()` is compared against a reference computed in plain C (`input[i] / 255.0`). A pixel is counted as correct if the absolute difference is below `1e-12`, which is well above the rounding error of a `double` for values between 0 and 1 (around `1e-16`). The program prints `Correct: YES` only if every pixel matches.
 
-_add screenshot_
+## Screenshot of a run through Visual Studio
+<img width="1020" height="1712" alt="image" src="https://github.com/user-attachments/assets/e9371ef9-0946-4dc2-a37a-ddf058e80e34" />
 
 ## Videos
 - C and x86-64 program (source code, compilation, execution): _link_
