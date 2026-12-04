@@ -71,7 +71,13 @@ _add real values_
 _add analysis_
 
 ## Correctness check
-For every image size, the output of `imgCvtGrayIntToDouble()` is compared against a reference computed in plain C (`input[i] / 255.0`). A pixel is counted as correct if the absolute difference is below `1e-12`, which is well above the rounding error of a `double` for values between 0 and 1 (around `1e-16`). The program prints `Correct: YES` only if every pixel matches.
+The output of the assembly function `imgCvtGrayIntToDouble()` is compared against a reference implementation written in plain C, `imgCvtGrayIntToDouble_C()`, which computes `input[i] / 255.0` for every pixel. The C version is only used to verify the result and for the stated correctness check from the specification. The conversion itself is done in assembly.
+ 
+The comparison is done by `checkMatch()`, which goes through every pixel and counts it as correct if the absolute difference between the two outputs is below `1e-12`. This is well above the rounding error of a `double` for values between 0 and 1 (around `1e-16`). The program prints `Correct: YES` only if every pixel matches.
+ 
+- **Sample image (3 x 4 from the spec):** The assembly and C outputs are both printed to 2 decimals, they are identical, and both match the expected output in the specification.
+- **Random images (10 x 10, 100 x 100, 1000 x 1000):** The check runs once per size after the 30 timed runs, so it does not affect the timing. All three print `Correct: YES`.
+- **10 x 10 example:** the random input and both outputs are printed so the results can be compared by eye.
 
 ## Screenshot of a run through Visual Studio
 <img width="1170" height="1698" alt="image" src="https://github.com/user-attachments/assets/1aaa6652-dbc5-4930-8cc5-47e63f4d525e" />
