@@ -1,3 +1,5 @@
+#TODO: c version of asm for correctness check 
+
 #include<stdio.h>
 #include<stdlib.h>
 #include<stdint.h>
@@ -38,6 +40,7 @@ int main(void)
 		printf("\n");
 	}
 
+	#CORECTNESS CHECK
 	int correct = 1;
 	for (int i = 0; i < height * width; i++) {
 		if (fabs(output[i] - sample[i] / 255.0) > 1e-12) {
