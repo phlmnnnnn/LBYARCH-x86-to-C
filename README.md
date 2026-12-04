@@ -3,13 +3,37 @@
 **Group members:** Philomena Marie F. Punzalan, Andie Kirsten Woo
  
 ## Specifications
-- **Function:** `imgCvtGrayIntToDouble(height, width, src, dst)` (x86-64 assembly, NASM)
-- **Task:** Convert a grayscale image from 8-bit unsigned integer pixels (0-255) to double-precision floats (0-1) using `f = i / 255`
 
+This project implements a grayscale image conversion program using C and x86-64 assembly language. It converts an image's pixel values from an 8-bit unsigned integer (`uint8`) representation to a double-precision floating-point (`double`) representation.
+
+The assembly function `imgCvtGrayIntToDouble()` performs the conversion by normalizing each pixel value through division by 255.
+
+**Requirements:**
+- Implement the `imgCvtGrayIntToDouble()` function using C and x86-64 assembly.
+- Use functional scalar SIMD registers.
+- Use functional scalar SIMD floating-point instructions.
+
+**Input Format:** Image height, width, and integer pixel values.
+
+Example:
+```text
+3 4
+64,  89,  114, 84
+140, 166, 191, 84
+216, 242, 38,  84
+```
 <br>
 
-- **Input:** height, width, integer pixel values
-- **Output:** double float pixel values
+**Output Format:** Double Float pixel values
+
+Example:
+
+```text
+0.25 0.35 0.45 0.33
+0.55 0.65 0.75 0.33
+0.85 0.95 0.15 0.33
+```
+
 
 <br>
 
