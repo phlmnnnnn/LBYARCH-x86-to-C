@@ -5,9 +5,9 @@ section .text
 bits 64
 default rel
 
-global imgCvtGrayIntToDouble
+global imgCvtGrayIntToDouble_ASM
 
-imgCvtGrayIntToDouble:
+imgCvtGrayIntToDouble_ASM:
   ; Windows x64 calling convention:
   ; RCX = input array
   ; RDX = output array
