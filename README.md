@@ -68,7 +68,12 @@ _add real values_
 - **Build:** x64 Debug (through Visual Studio)
 - **Machine:** CPU, RAM, OS
 
-_add analysis_
+The results show that execution time increases as the image size and number of pixels increase. The 10 × 10 image took an average of 0.000342 ms, while the 100 × 100 image took 0.071484 ms. The largest image, 1000 × 1000, took 7.045337 ms.
+
+This is expected because the assembly function processes each pixel individually. Larger images require more loop iterations and conversion operations, resulting in longer execution times.
+
+Overall, the results show that our assembly implementation can handle different image sizes, with execution time increasing as the number of pixels grows.
+
 
 ## Correctness check
 The output of the assembly function `imgCvtGrayIntToDouble()` is compared against a reference implementation written in plain C, `imgCvtGrayIntToDouble_C()`, which computes `input[i] / 255.0` for every pixel. The C version is only used to verify the result and for the stated correctness check from the specification. The conversion itself is done in assembly.
